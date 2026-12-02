@@ -58,6 +58,42 @@ sets it.
 - If your project replaced the starfield texture, `FullMoonSkyBrightening`
   still dims it. Only the texture now in the plugin stores real flux.
 
+### Changed: the plugin is split into three modules (2026-12-01)
+
+The plugin was one C++ module that held the simulation, the renderer and the
+tests. It now has three:
+
+- **`JKWeather`** (Runtime): the simulation. The subsystem, weather types,
+  climate profile, history and save game, replication and the climate bench.
+  It no longer links Niagara, Slate or the editor: Core, CoreUObject and
+  Engine only.
+- **`JKWeatherRendering`** (Runtime, new): `AJKWeatherRenderer` and the live
+  tuning panel. It depends on `JKWeather`; the simulation never depends on it.
+- **`JKWeatherTests`** (Editor, new): the automation tests, which no longer
+  ship inside packaged games.
+
+**Nothing changes in the simulation.** The climate bench prints the same 272
+rows bit for bit, in the same time, and all 53 JKWeather and vegetation tests
+pass.
+
+**Saved content keeps working.** `Config/DefaultJKWeather.ini` redirects
+`AJKWeatherRenderer` and its `EJKWeatherPreviewPreset` enum to the new module,
+and the property renames from 1.8 now point at the renderer's new path. The
+demo map loads its renderer with all 406 property values identical to before.
+
+**Upgrade notes:**
+
+- Blueprint-only projects: nothing to do.
+- C++ projects that include `WeatherRenderer.h`: add `"JKWeatherRendering"`
+  next to `"JKWeather"` in your `.Build.cs`. Header names do not change.
+- Code that loads the renderer class by path should use
+  `/Script/JKWeatherRendering.JKWeatherRenderer`. The old path still works
+  through the redirect.
+
+Also: the README and the plugin description now say 46 console commands (the
+count had not been updated), and two `Weather.CalibrateRainShift` log lines
+are in English.
+
 ### Added: the moon's position is a pure function, with tests (2026-11-20)
 
 The moon's geometry used to live inside the moon section of the renderer's

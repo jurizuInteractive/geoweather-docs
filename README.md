@@ -65,7 +65,7 @@ Niagara plugin (engine built-in).**
   quiet. Per-band **prevailing winds** (trades, westerlies, polar easterlies)
   make cloud drift and rain slant read coherently day after day.
 - Persistence (auto-save slot, state v11, backward compatible with v1-v10),
-  30-day weather diary, medieval-flavoured calendar, 45 console commands,
+  30-day weather diary, medieval-flavoured calendar, 46 console commands,
   in-game tuning panel (`Weather.Panel`), 17 material parameters published
   every tick.
 
@@ -305,6 +305,19 @@ overrides.
 
 ## Blueprint / C++ API highlights
 
+### Modules
+
+The plugin has three C++ modules. Blueprint-only projects need nothing.
+
+| Module | Type | Contains |
+|---|---|---|
+| `JKWeather` | Runtime | The simulation: `UWeatherSubsystem`, weather types, `UJKClimateProfile`, history and save game, replication, climate bench. Depends only on Core, CoreUObject and Engine. |
+| `JKWeatherRendering` | Runtime | What you see: `AJKWeatherRenderer` (sun, moon, sky, clouds, fog, precipitation VFX, audio, editor preview) and the live tuning panel. Depends on `JKWeather` and Niagara. |
+| `JKWeatherTests` | Editor | The automation tests. Not built into packaged games. |
+
+In your `.Build.cs`, add `"JKWeather"` to use the subsystem and
+`"JKWeatherRendering"` as well if your code includes `WeatherRenderer.h`.
+
 `UWeatherSubsystem` (world subsystem, `GetWorld()->GetSubsystem<UWeatherSubsystem>()`):
 time and calendar getters; atmosphere getters (temperature, feels-like,
 pressure + tendency, humidity, dew point, UV, wind with gusts); solar
@@ -472,7 +485,7 @@ Distributed exclusively through Fab; use is governed by the Fab EULA. See
 Issues are the preferred channel, and not out of formality: the answer stays
 searchable for whoever hits the same thing next. The bug form asks for the
 engine version, the platform, the **build configuration** and the **network
-mode** — those last two matter more than they look, because the 45 console
+mode** — those last two matter more than they look, because the 46 console
 commands do not exist in Shipping builds and several derived values are
 recomputed locally on a non-authoritative client.
 
