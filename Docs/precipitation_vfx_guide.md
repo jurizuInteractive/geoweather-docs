@@ -15,7 +15,7 @@ respects the contract below works. Store them in the plugin Content:
 | Parameter     | Type   | Range  | Meaning                                              |
 |---------------|--------|--------|------------------------------------------------------|
 | Intensity     | float  | 0-1    | Effective intensity (ceiling and transitions included)|
-| SpawnRate     | float  | 0-3000 | Particles/s already scaled (Intensity × MaxRainSpawnRate)|
+| SpawnRate     | float  | 0-6000 | Particles/s already scaled (Intensity × MaxRainSpawnRate)|
 | WindVelocity  | Vector | cm/s   | World wind, GUSTS included                            |
 | Gust          | float  | 0-1    | Raw gust factor (for audio/extra sway)               |
 | LocalFrame    | Quat   | -      | Local East/North/Up frame to world (identity on a flat world). Curved worlds only, see below |
@@ -43,9 +43,11 @@ everything else is optional but recommended.
 5. **Initialize Particle**:
    - Lifetime: Uniform 0.9 – 1.3
    - Sprite Size: Uniform X 4-7, **Y 40-90** (elongated drop)
-   - Color: A = Dynamic Input *Multiply Float* → `User.Intensity` × 0.35
+   - Color: A = Dynamic Input *Multiply Float* → `User.Intensity` × 1.0 (the
+     material already scales the opacity; a second factor makes rain invisible)
 6. **Shape Location** (replaces the cone): Shape = Box/Plane, Box Size
-   (3500, 3500, 100).
+   (1600, 1600, 100). Keep the box small: rain reads from the drops within a
+   few metres of the camera, and far drops are smaller than a pixel.
 7. Delete the *Add Velocity in Cone* and add two **Add Velocity**:
    - (0, 0, -2400) with Uniform down to -2800 → fall
    - `User.WindVelocity` × 0.9 → drift (the wind tilts the rain by itself!)
@@ -93,12 +95,13 @@ values above.
 
 ## Test without waiting for the weather
 
-    Weather.VFXTest 1    ← rain forced to 100%
+    Weather.VFXTest 1    ← rain forced to 100% (Weather.VFXTest 1 0.5 for 50%)
+    Weather.VFXTest 5    ← no precipitation particles (to compare a shot with and without)
     Weather.VFXTest 2    ← snow forced to 100%
     Weather.VFXTest 0    ← back to the simulation
     Weather.Atmosphere    ← full report (mm/h and cm/h rates included)
 
-Tunables on the actor (`Weather|Precipitation`): `MaxRainSpawnRate` (3000),
+Tunables on the actor (`Weather|Precipitation`): `MaxRainSpawnRate` (6000),
 `MaxSnowSpawnRate` (1200), `EmitterHeightAboveCamera` (900), `PrecipitationWindDrift`,
 `DriftCompensationSeconds` and the `bPrecipitationVFX` switch.
 

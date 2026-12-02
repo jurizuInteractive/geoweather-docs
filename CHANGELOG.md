@@ -36,6 +36,33 @@ way it does.
 
 ### After internal build 1.7.0 (2026-11-15 to 2026-12-01)
 
+#### Fixed: falling rain was barely visible (2026-12-01)
+
+Rain fell, but you could hardly see it. Measured on the demo map with the
+same frozen sky captured with and without particles: heavy rain changed 3.1 %
+of the pixels by more than 3/255, against 1.5 % from capture noise alone.
+About five streaks were visible in the whole frame.
+
+Two causes in `NS_Rain`:
+
+- **The opacity was applied twice.** `M_RainDrop` scales it by 0.22 and the
+  particle colour multiplied it again by intensity × 0.35: about 4 % per drop
+  in moderate rain. The particle factor is now intensity × 1.0.
+- **The drops were spread too thin.** They spawned over a 35 × 35 m box, so
+  few were left within the first metres of the camera, and the far ones are
+  smaller than a pixel. The box is now 16 × 16 m, and `MaxRainSpawnRate` goes
+  from 3000 to 6000 particles per second at full intensity (about 6,600 live
+  GPU particles; the precipitation particles measured under 0.05 ms).
+
+Result with the same shot, one change at a time: heavy rain now changes
+13.8 % of the pixels (6.7 % by more than 8/255, from 0.5 %). It reads as a
+downpour; moderate rain is visible without hiding the view.
+
+`Weather.VFXTest` takes an optional intensity (`Weather.VFXTest 1 0.5`) and a
+mode 5 that turns the precipitation particles off, to compare a shot with and
+without them.
+
+
 
 #### Fixed: the night sky had ten times too many stars, and was not ours (2026-11-21)
 
