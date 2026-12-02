@@ -6,7 +6,7 @@ is coupled: barometric pressure leads clouds, wind and events; humidity, dew
 point and surface temperature drive fog, frost, wetness and snow; latitude and
 date drive the sun, the moon and the seasons.
 
-**Version 1.7.0 — UE 5.8 — code plugin (C++ source included) — requires the
+**Version 1.0.0 — UE 5.8 — code plugin (C++ source included) — requires the
 Niagara plugin (engine built-in).**
 
 ## What's included
@@ -42,13 +42,13 @@ Niagara plugin (engine built-in).**
 - Surface layer: wetness with drying, puddles, dawn dew, ground frost and
   freezing-rain glaze, radiation fog, snow with degree-hour melting and
   rain-on-snow.
-- **Climate memory (new in 1.5)**: a quarterly ENSO/PDO oscillator gives the
+- **Climate memory**: a quarterly ENSO/PDO oscillator gives the
   weather El Niño / La Niña events on a realistic 2-7 year rhythm inside
   multi-decade epochs. Read it with `GetEnsoIndex` / `GetPdoIndex` /
   `GetEnsoPhaseText`; the ocean heat (`GetEnsoOceanHeat`) is the system's
   predictor — build fallible NPC forecasters on it. `SetClimateAnomaly` adds a
   manual layer for scripted droughts or cursed biomes.
-- **Reproducible weather (new in 1.5)**: `WeatherSeed` in the ini — 0 rolls a
+- **Reproducible weather**: `WeatherSeed` in the ini — 0 rolls a
   fresh world; any other value makes fronts, events, lightning and the whole
   climate chronicle a function of the seed and of the time settings. The
   server simulates in fixed steps of game time (`FixedStepGameHours`, 0.01 h
@@ -59,7 +59,7 @@ Niagara plugin (engine built-in).**
   wind × 1.5), so a speed change (`Weather.Speed`) applied at a different
   moment changes only the on-screen gusts. The resolved seed travels in the
   save.
-- **Two-layer wind audio (new in 1.5)**: a broadband turbulence rumble
+- **Two-layer wind audio**: a broadband turbulence rumble
   everywhere, and an aeolian howl that requires both a strong flow and nearby
   obstacles (an upwind trace fan from the camera) — an empty field is honestly
   quiet. Per-band **prevailing winds** (trades, westerlies, polar easterlies)
@@ -502,8 +502,8 @@ Before writing, two things answer most questions on their own:
 - **`Docs/`** for the seven subsystem guides (atmosphere, climate bands,
   electrical storms, precipitation VFX, sky FX, demo materials, multiplayer).
   The physics itself is documented as comments next to the code it describes.
-  `Docs/renamed_properties.md` maps the old Spanish C++ names to the English
-  ones that replaced them in 1.8.
+  `Docs/renamed_properties.md` lists the Spanish C++ names used during
+  development, which the plugin still redirects.
 
 If you hit something the docs do not cover, say so in the report — a gap in the
 documentation is a bug too.

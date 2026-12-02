@@ -1,10 +1,9 @@
-# Latitude-band climate (v1.3)
+# Latitude-band climate
 
-This version moves the regional configuration out of the code. The original
-development climate used to live hardcoded in `WeatherSubsystem`; now it lives
-in an editable **DataAsset**, and the subsystem resolves the parameters by
-**latitude**, interpolating between bands. **Since 1.4 the factory Earth
-profile (7 bands) is auto-instantiated at startup when the ini brings none**,
+The regional climate lives in an editable **DataAsset**, and the subsystem
+resolves its parameters by **latitude**, interpolating between bands. **The
+factory Earth profile (7 bands) is auto-instantiated at startup when the ini
+brings none**,
 so latitude drives the climate out of the box — and the factory profile
 inherits the civil time derived from your site coordinates instead of
 overriding it. The classic single-band Iberia climate remains as a legacy

@@ -86,8 +86,7 @@ The renderer writes them every tick (the parameters must exist in the asset;
 
 These are the atmosphere-layer channels only; the renderer publishes **17
 channels in total** — the canonical list is in the README ("MPC channel
-names"), and the full mapping from every pre-release Spanish channel name is
-in `Docs/MIGRACION_JKWeather.md`. A
+names"), together with the development-era names they replaced. A
 material still reading an old name silently receives the asset's default
 forever — run `Scripts/agregar_viento_mpc.py` to detect leftovers.
 

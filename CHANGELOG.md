@@ -1,8 +1,43 @@
 # JKWeather — Changelog
 
-## Unreleased
+## 1.0.0 (first public release)
 
-### Fixed: the night sky had ten times too many stars, and was not ours (2026-11-21)
+The first version of JKWeather distributed through Fab. The README describes
+everything the plugin does; in short:
+
+- **Sky from latitude, longitude and date**: sun with refraction and the
+  apparent horizon, moon with real phases, a starfield with real naked-eye
+  density that fades under moonlight, natural solar and lunar eclipses,
+  volumetric clouds, height fog, 22° halo, rainbow and aurora, all on
+  physically real light values.
+- **A coupled atmosphere**: pressure, humidity, dew point, feels-like
+  temperature, UV, wind with gusts and convection; seven precipitation types
+  plus blizzards with Niagara effects; five weather events; electrical storms
+  with distance-delayed thunder.
+- **Climate**: seven latitude bands, ENSO/PDO and NAO oscillators, a seasonal
+  rain shift for monsoon and winter-rain sites, and seeded, reproducible
+  weather at any framerate.
+- **For your game**: editor preview and Sequencer time of day,
+  server-authoritative multiplayer, save-game persistence (state v11), a
+  weather diary, 17 material parameter channels, Blueprint delegates, 46
+  console commands and a live tuning panel, plus a demo map.
+- **Three C++ modules**: `JKWeather` (simulation), `JKWeatherRendering`
+  (renderer) and `JKWeatherTests` (editor-only tests). See the README section
+  *Modules* for the `.Build.cs` line C++ projects need.
+
+## Development history (internal builds, never distributed)
+
+The entries below record how the plugin was built before its first public
+release. The numbers 1.2.0 to 1.7.0 were internal milestones: no build was
+ever distributed, so nothing here asks anything of you. Where an entry talks
+about upgrading or about behaviour that changed, it refers to an earlier
+internal build. The record stays because it explains why the plugin works the
+way it does.
+
+### After internal build 1.7.0 (2026-11-15 to 2026-12-01)
+
+
+#### Fixed: the night sky had ten times too many stars, and was not ours (2026-11-21)
 
 **Provenance correction.** `LICENSE.txt` said the starfield was an original
 synthetic texture and that the ESO-derived Milky Way panorama used during
@@ -56,7 +91,7 @@ sets it.
 - If your project replaced the starfield texture, `FullMoonSkyBrightening`
   still dims it. Only the texture now in the plugin stores real flux.
 
-### Changed: the plugin is split into three modules (2026-12-01)
+#### Changed: the plugin is split into three modules (2026-12-01)
 
 The plugin was one C++ module that held the simulation, the renderer and the
 tests. It now has three:
@@ -92,7 +127,7 @@ Also: the README and the plugin description now say 46 console commands (the
 count had not been updated), and two `Weather.CalibrateRainShift` log lines
 are in English.
 
-### Added: the moon's position is a pure function, with tests (2026-11-20)
+#### Added: the moon's position is a pure function, with tests (2026-11-20)
 
 The moon's geometry used to live inside the moon section of the renderer's
 tick, so it could not be tested on its own. That is where R-01 survived for
@@ -119,7 +154,7 @@ Three new tests pin it, as the sun's geometry already was:
   monthly maximum declination swings between the minor and major lunistices
   (18.3° and 28.6°).
 
-### Changed: the subsystem's two largest functions are split (2026-11-19)
+#### Changed: the subsystem's two largest functions are split (2026-11-19)
 
 `CalculatePrecipitation` (495 lines) and `CalculateAtmosphere` (477 lines)
 each did a dozen things in one body. They now call private methods in the same
@@ -146,7 +181,7 @@ for bit before and after. The save, load and migration tests pass, as do the
 The longest function left in the subsystem, `UpdateRelativeHumidity`, has 82
 lines of code. The rest of its length is the documentation of its fixes.
 
-### Changed: the renderer's tick is split into sections (2026-11-19)
+#### Changed: the renderer's tick is split into sections (2026-11-19)
 
 `AJKWeatherRenderer::Tick` was a single 1,330-line function that computed and
 applied everything: sun, moon, optical phenomena, night sky, sky light,
@@ -174,7 +209,7 @@ the whole renderer tick costs 0.085–0.095 ms of CPU per frame, day or night.
 The largest part is the precipitation VFX and audio (0.04 ms), and every other
 section takes 0.01 ms or less.
 
-### Changed: the renderer's C++ names are in English (2026-11-19)
+#### Changed: the renderer's C++ names are in English (2026-11-19)
 
 The 1.7.0 known issues listed Spanish C++ identifiers. They are renamed now:
 
@@ -202,7 +237,7 @@ does not compile until it is updated. The full table is in
 names do not change; the value labels that commands like `Weather.StarBrightness`
 print now use the new property names.
 
-### Fixed: dust haze is ochre, not grey (2026-11-19)
+#### Fixed: dust haze is ochre, not grey (2026-11-19)
 
 The 1.7.0 notes said the dust haze was ochre. In the shipped build it was
 grey (see the errata below). The physical dust absorption tint is right, but
@@ -237,7 +272,7 @@ A first version of this tint (strength 0.5, with the ochre of intense-haze
 photos as spectrum) turned the sky pink (B/Y 0.92): it absorbed too much
 green. That is why the default spectrum's green is 1.2.
 
-### Fixed: the rainbow was invisible by day and drawn at 45° (2026-11-17)
+#### Fixed: the rainbow was invisible by day and drawn at 45° (2026-11-17)
 
 The rainbow had the same problem as the halo, plus a geometry error.
 
@@ -273,7 +308,7 @@ brighter, as they should be.
 **Upgrade note.** `ArcoirisIntensidadMax` changes meaning, from an emissive
 value to a light fraction, and its default goes from 0.9 to 0.015.
 
-### Fixed: the 22° halo was an opaque tube at night and invisible by day (2026-11-17)
+#### Fixed: the 22° halo was an opaque tube at night and invisible by day (2026-11-17)
 
 The 22° halo had two problems.
 
@@ -313,7 +348,7 @@ by hand, use 0.01–0.05 (faint to vivid).
 The *SkyFX* guide also described old rainbow and halo conditions; both are
 updated.
 
-### Added: `SeasonalRainShift`, the site's rainy season (2026-11-17)
+#### Added: `SeasonalRainShift`, the site's rainy season (2026-11-17)
 
 The factory profile goes by latitude only. Northern Mexico (28.6° N) got 61 %
 of its rain in winter, while the real Chihuahua gets its rain in
@@ -347,7 +382,7 @@ fixes it:
   (`FSettings::ProfileObject`).
 - New test: `JKWeather.Climate.SeasonalRainShift`.
 
-### Measured: GPU cost of the weather (2026-11-16)
+#### Measured: GPU cost of the weather (2026-11-16)
 
 The 1.7.0 notes listed "GPU cost has not been measured". Measured now on an RTX
 5070 Ti at 1920 × 1080 (Development build, demo map, engine CSV profiler with
@@ -358,7 +393,7 @@ cloud at a low sun. Volumetric clouds are almost all of it (0.35-3.1 ms); sky
 atmosphere, fog, the sky-light capture and the precipitation particles add
 about 0.4 ms together. Full table in the README, *Performance*.
 
-### Fixed: rain turned the demo ground into a mirror (2026-11-16)
+#### Fixed: rain turned the demo ground into a mirror (2026-11-16)
 
 In heavy rain the demo ground reflected the trees like a lake.
 `MF_ApplyWetness` (the wetness example that `M_GroundDemo` uses and that you
@@ -380,7 +415,7 @@ connections. Measured in the demo map: dark wet ground with scattered puddles
 that reflect the sky, instead of a continuous sheet of water.
 `Scripts/crear_materiales_demo.py` generates the same math.
 
-### Fixed: snowfall showed no flakes on screen (2026-11-16)
+#### Fixed: snowfall showed no flakes on screen (2026-11-16)
 
 A full-intensity snowfall (simulation snowing at 2 mm/h, ~6,600 live
 particles) left no visible flake in a Shipping game, and only four or five in
@@ -402,7 +437,7 @@ in the demo map: with 35 km/h of wind the snowfall now fills the view. Rain was
 checked the same way and is consistent (falls at ~10 m/s, mostly above ground).
 `Docs/precipitation_vfx_guide.md` gives the snow values and why.
 
-### Corrections to the 1.7.0 notes (2026-11-14)
+#### Corrections to the 1.7.0 notes (2026-11-14)
 
 A visual check of a packaged Shipping game found three things the 1.7.0 notes
 got wrong or left out. No code changed.
@@ -415,7 +450,7 @@ got wrong or left out. No code changed.
 - The wet-ground issue is worse than "too mirror-like": in heavy rain the
   ground reflects like a lake. *Known issues* now says so.
 
-## 1.7.0 (2026-11-14)
+### Internal build 1.7.0 (2026-11-14)
 
 Summary for buyers; the full engineering log (in Spanish) ships inside the
 plugin as `CHANGELOG.md`.
@@ -432,7 +467,7 @@ diary's daily maximum gust is defined differently (see *Changed*); and if you
 pasted the 1.6.0 reference ini into your project, five ENSO keys in it are
 wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
 
-### Added
+#### Added
 
 - **Editor preview.** The sky runs in the level viewport without pressing
   Play: pick the hour, the day of the year and the weather on the
@@ -457,7 +492,7 @@ wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
 - Tests: 34 automation tests (`JKWeather.*`), new ones for determinism across
   frame rates, NaN/Inf repair, and the reference ini matching the C++ defaults.
 
-### Changed
+#### Changed
 
 - **The server simulates in fixed steps of game time.** It used to run one
   step per frame with that frame's duration, and the model is step-sensitive:
@@ -482,7 +517,7 @@ wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
   sunset; daylight white balance is neutral; a storm no longer looks like a
   sunny day.
 
-### Fixed
+#### Fixed
 
 - **Same `WeatherSeed`, different weather.** The README promised a chronicle
   "immune to framerate"; it was not (0.2 % of days matched across two runs).
@@ -510,7 +545,7 @@ wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
 - Fog delivers the visibility that was asked for.
 - Low-sun skies no longer burn out (diffuse light was counted twice).
 
-### Upgrade notes
+#### Upgrade notes
 
 - **The demo map needs Nanite Foliage.** Its holm oaks are Nanite assemblies
   (trunk and branches plus thousands of instanced leaf bunches), and UE 5.8
@@ -538,7 +573,7 @@ wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
   skipped and `MinUndilatedFrameTime` floors each frame at 0.5 ms). Use 500 or
   less for accelerated soaks.
 
-### Documentation corrections
+#### Documentation corrections
 
 - Lightning travels as an **unreliable** multicast, not a reliable one as the
   guide said. Under packet loss a client can miss a strike: resolve gameplay
@@ -546,7 +581,7 @@ wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
 - The replicated state is about 2 KB in full, not ~130 bytes. It travels whole
   only on join; afterwards only what changed.
 
-### Known issues
+#### Known issues
 
 - The 22° lunar halo renders as an opaque grey tube.
 - Wet ground is too mirror-like during rain: in heavy rain the demo ground
@@ -560,7 +595,7 @@ wrong (see *Upgrade notes*). Save format **v11**, loads v1-v10.
 - Some C++ property identifiers are in Spanish; the editor shows English
   display names for most of them.
 
-## 1.6.0
+### Internal build 1.6.0
 
 Multiplayer, and the audit pass that had to happen before it could ship.
 
@@ -583,7 +618,7 @@ runtime climate knobs finally travel with the state. v1-v7 saves load fine —
 event progress is preserved exactly, and settings a pre-v8 save never carried
 are left as configured rather than overwritten.
 
-### Added
+#### Added
 
 - **Multiplayer (v7): server-authoritative replication, zero setup.** The
   server's subsystem auto-spawns a transient `AJKWeatherReplicator`
@@ -632,7 +667,7 @@ are left as configured rather than overwritten.
   `.gitignore`, `.gitattributes`, `.editorconfig`,
   and `DevDocs/` with the language policy + CoreRedirects rename plan.
 
-### Added
+#### Added
 - **Fog you can actually get lost in (FOG-01, layer 1).** The Fog event used
   to deliver haze, not fog: the density ceiling was 25-100x below what it
   takes to lose visibility, and the knob asked for an abstract density when
@@ -682,7 +717,7 @@ are left as configured rather than overwritten.
   are what the logs, console commands and debug HUD use, in English on
   purpose.
 
-### Changed
+#### Changed
 - **The debug HUD now ships OFF, and can be toggled from Blueprint.** `Show
   Debug HUD` defaulted to `true` on every new renderer actor while the README
   promised, in as many words, that it "ships **off** by default on new renderer
@@ -710,7 +745,7 @@ are left as configured rather than overwritten.
   ("A XII dias andados del mes de Otubre, Year III"); they now read
   "anno {Year}".
 
-### Documentation
+#### Documentation
 - **Integrator contracts that were only true in the authors' heads are now
   written down**, next to the thing they constrain: the **no-reentrancy**
   rule for `OnLightningStrike` and its five sibling delegates (your handler
@@ -737,7 +772,7 @@ are left as configured rather than overwritten.
   in the log are the engine's own self-tests sharing the batch, not JKWeather
   failures.
 
-### Removed
+#### Removed
 - Two stale entries from the README's *Known limitations*, both of which the
   code had already outgrown: "**No network replication**" (contradicted by the
   multiplayer bullet three lines above it, and by the plugin description) and
@@ -746,7 +781,7 @@ are left as configured rather than overwritten.
   and the day-state getters now derive from elevation, so both regimes are
   modelled honestly. Replaced with what the code actually does.
 
-### Added
+#### Added
 - **A public support channel, and a preflight gate that keeps the studio's
   identity separate from the author's.** `SupportURL` was empty — a buyer had
   nowhere to write — and the README's Support section listed no contact at all.
@@ -782,7 +817,7 @@ are left as configured rather than overwritten.
   guide's checklist now spells out how to build and run that binary, and what
   the server log must and must not contain.
 
-### Fixed
+#### Fixed
 - **Runtime climate settings survive a save and reach network clients.** Six
   values could be changed at runtime — maritime factor, yearly rain scale, ENSO
   regional sign, the manual climate anomaly, longitude and timezone — and none
@@ -1156,13 +1191,13 @@ are left as configured rather than overwritten.
   `PrecipitationType != 4`); they now compare through `EJKWeatherEvent` /
   `EJKPrecipitationType`.
 
-### Changed
+#### Changed
 - `Show Debug HUD` (`bMostrarDebug`) now defaults to **off** on new renderer
   actors — a commercial default; the exposure warning and `Weather.Panel`
   already cover onboarding. Actors already placed keep their serialized value;
   flip it in Details > Weather|Debug if you relied on it.
 
-## 1.5.0
+### Internal build 1.5.0
 
 Weather gains long-term memory. A quarterly ENSO/PDO oscillator gives the
 climate El Niño / La Niña events on a realistic 2-7 year rhythm inside
@@ -1171,7 +1206,7 @@ seeded, persisted stream — the same seed now tells the same weather story.
 Alongside it, an audit pass on the physics: the wind howl no longer sounds in
 an empty field, and five smaller correctness bugs are fixed.
 
-### Added
+#### Added
 - **ENSO / PDO climate oscillator.** Two recharge-discharge oscillators (the
   standard toy model of the real phenomenon) step once per calendar quarter:
   a fast ENSO index in ONI convention (>= +0.5 El Niño, <= -0.5 La Niña,
@@ -1229,7 +1264,7 @@ an empty field, and five smaller correctness bugs are fixed.
 - Save state **v6**: oscillator indices, ocean heats and RNG seeds. Saves from
   v1-v5 load with a neutral phase and their background weather unchanged.
 
-### Fixed
+#### Fixed
 - **The wind howled all the time, everywhere.** Three separate faults. The
   threshold was 6 km/h — Beaufort 2, barely moving leaves — so the *howl*
   sample played almost permanently. There was no obstacle requirement, when a
@@ -1258,7 +1293,7 @@ an empty field, and five smaller correctness bugs are fixed.
   section) were function-level statics, so they fired once per editor process
   and stayed silent for every later PIE session. They are per-world now.
 
-### Changed
+#### Changed
 - **Nocturnal calm.** The thermal component of wind speed now decays after
   sunset (the boundary layer decouples, which is why nights are still), while
   the synoptic terms — pressure gradient and depth of the low — blow the same
@@ -1275,12 +1310,12 @@ pre-1.5 behaviour. A `JKWeatherRenderer` already placed in a level keeps its
 serialized wind-audio values, so reset `Wind Audible Above` and `Wind Max
 Volume Speed` on those actors or the rumble will start at breeze speeds.
 
-## 1.4.0
+### Internal build 1.4.0
 
 The site is now set with real-world coordinates, and the factory default is a
 neutral calibration anchor instead of the original development site.
 
-### Added
+#### Added
 - `LongitudeDegrees` (east positive) and `TimezoneHours` in the ini, with
   Blueprint getters: the base civil offset is **derived** from them
   (solar noon = 12:00 + timezone − longitude/15) instead of typed by hand.
@@ -1292,7 +1327,7 @@ neutral calibration anchor instead of the original development site.
   profile **inheriting** the current civil time; used by startup and by
   `Weather.Profile default`.
 
-### Changed
+#### Changed
 - **Neutral factory defaults**: latitude 0, longitude 0, UTC, new games start
   on day 81 at 12:00 — the model equinox with the sun at the zenith, a
   known-truth sky to calibrate against.
@@ -1311,7 +1346,7 @@ neutral calibration anchor instead of the original development site.
   `DefaultClimateProfile` path now logs a warning and falls back to the
   Earth profile instead of silently landing on Iberia.
 
-### Fixed
+#### Fixed
 - `Weather.Profile default` reused a fixed object name on repeat runs
   (in-place object replacement working by accident); factory profiles now get
   unique instance names via `MakeUniqueObjectName`.
@@ -1319,13 +1354,13 @@ neutral calibration anchor instead of the original development site.
 No save-format change (state stays v5). Pre-release note: inis using the old
 `CivilTimeOffset=` key must switch to the coordinate pair.
 
-## 1.3.1
+### Internal build 1.3.1
 
 Maintenance patch on 1.3.0. No public API or save-format changes (state stays
 v5); levels and Blueprints are untouched. (Detailed Spanish dev notes for
 this patch live in the source repository under `DevDocs/`.)
 
-### Fixed
+#### Fixed
 - Storm cloud closure is frame-rate independent: it integrates in game hours,
   scales with `Weather.Speed` and freezes on pause.
 - Natural weather events start at a random hour of the day (scheduled at the
@@ -1346,13 +1381,13 @@ this patch live in the source repository under `DevDocs/`.)
   HLSL node (root cause of the "Failed to compile Material" on UE 5.8);
   `reparar_material_estrellas.py` migrated to the 1.3 MPC channel names.
 
-### Added
+#### Added
 - `GetWeatherHistoryRef()` (C++ only): history access without copying the
   array; `Weather.History` uses it.
 
-## 1.3.0
+### Internal build 1.3.0
 
-### Fixed
+#### Fixed
 - Dust haze (calima) event was unreachable: `Weather.Event 5` now works and
   heat waves under a stable anticyclone can turn into calima naturally.
 - Unified time base: pressure, clouds, wind veer, humidity, convection, aurora
@@ -1422,7 +1457,7 @@ this patch live in the source repository under `DevDocs/`.)
 - One log category for the whole plugin (`LogJKWeather`) instead of a
   file-static category plus 27 lines going to `LogTemp`.
 
-### Added
+#### Added
 - Per-climate rain **frequency**: `AnnualPrecipMM` shifts the cloud-to-rain
   thresholds (log2 around the 700 mm reference; the default band is
   unchanged). `Weather.Band` prints the active thresholds.
@@ -1436,7 +1471,7 @@ this patch live in the source repository under `DevDocs/`.)
 - Canonical solar API: `GetSolarDeclinationDegrees`,
   `GetSolarAltitudeDegrees(bApparent)`, `GetSolarAzimuthDegrees`.
 
-### Changed
+#### Changed
 - **Public types renamed**: the `Dehesa` prefix (the name of the project this
   system grew in) is gone. `ADehesaWeatherRenderer` is now
   **`AJKWeatherRenderer`**, and the same single-token substitution applies to
@@ -1470,7 +1505,7 @@ this patch live in the source repository under `DevDocs/`.)
   development project when locating its content: the plugin mount point is the
   only path it uses.
 
-### Removed
+#### Removed
 - The deprecated Spanish-named API (33 forwarders, including the Spanish text
   variants of phase/season/precipitation/event). Every one had a 1:1 English
   replacement already present, and this happened before first release, so no
@@ -1488,5 +1523,5 @@ this patch live in the source repository under `DevDocs/`.)
   MPC channels are listed in the README.
 - The DehesaSoil experiment is no longer bundled (separate future product).
 
-## 1.2.0
+### Internal build 1.2.0
 - Baseline public feature set (see README "What's included").

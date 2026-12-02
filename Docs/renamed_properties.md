@@ -1,14 +1,15 @@
-# Renamed properties (1.8)
+# Renamed properties (development names)
 
-Before 1.8, most public properties of `AJKWeatherRenderer` and two fields of
-`UJKWeatherSaveGame` had Spanish C++ names. They now have English names, taken
-from the display names the editor already showed, so the Details panel and
-Blueprint nodes look the same as before.
+During development, before the first public release, most public properties
+of `AJKWeatherRenderer` and two fields of `UJKWeatherSaveGame` had Spanish C++
+names. They now have English names, taken from the display names the editor
+already showed. If you never used a development build, this page does not
+concern you.
 
 **Saved content keeps its values.** `Config/DefaultJKWeather.ini` carries a
 `[CoreRedirects]` entry for every rename, so levels, Blueprints and save games
-saved with an older version load their values into the new names. Keep that
-file while you have content saved with a version before 1.8.
+saved with a development build load their values into the new names. The
+redirects cost nothing; leave the file in place.
 
 **C++ code must use the new names.** If your code reads or writes these
 properties, replace the old identifiers using the table below.

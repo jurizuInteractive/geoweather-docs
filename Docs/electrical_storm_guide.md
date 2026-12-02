@@ -1,4 +1,4 @@
-# Guide: electrical storm and audio (v1.2)
+# Guide: electrical storm and audio
 
 The storm generates **electrical strikes** with the same two-layer split as the
 rest of the plugin: `UWeatherSubsystem` produces the **data** for each strike and
@@ -51,7 +51,7 @@ cattle. World direction of the bearing: `(-sin(b), cos(b), 0)`.
 
 - **Flash**: 1-3 pulses with exponential decay (leader + return strokes, like the
   real flicker). Applied at once to the SkyLight (contribution configurable per
-  type) and to the MPC as `Cielo_Relampago` (0-1.5) so the cloud/sky material
+  type) and to the MPC as `LightningFlash` (0-1.5) so the cloud/sky material
   lights up from within on the flashes.
 - **Cloud-to-ground strike**: additionally places a point light (300 m radius, no
   shadows) at the impact point: bearing + distance from the camera, with a
