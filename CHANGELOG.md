@@ -6,19 +6,17 @@
 
 **Provenance correction.** `LICENSE.txt` said the starfield was an original
 synthetic texture and that the ESO-derived Milky Way panorama used during
-development had been replaced. Only the source art had been.
-`Content/T_Starfield_NoMoon` was never re-imported from it, so **every release
-up to and including 1.7.0 shipped that ESO-derived panorama.** ESO images are
-published under CC BY 4.0, which requires crediting ESO; for those releases
-the credit is "Milky Way panorama, ESO". The texture is now the synthetic
-one, and `LICENSE.txt` states what happened.
+development had been replaced. Only the source art had been:
+`Content/T_Starfield_NoMoon` was never re-imported from it, so internal builds
+up to 1.7.0 still carried that panorama. None of those builds was ever
+distributed. The texture is now the synthetic one, and `LICENSE.txt` says so.
 
 **Too many stars.** Even the synthetic texture was far too dense. Counted on
 screen in a 90° view looking north at 45°:
 
 | Sky | Distinct stars |
 |---|---|
-| ESO panorama (shipped until now) | ~17,600 |
+| ESO panorama (internal builds until now) | ~17,600 |
 | First synthetic texture | ~8,400 |
 | Real dark rural sky / pristine sky | ~550 / ~1,000 |
 | **Now** | **~570** (1,060 counting the faintest) |
