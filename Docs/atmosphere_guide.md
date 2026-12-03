@@ -23,7 +23,7 @@ persists.
 | Accumulated snow | `GetSnowDepthCm()` | cm | simulated |
 | Daily rain gauge | `GetRainTodayMM()` | mm | simulated |
 
-`GetAtmosphere()` returns all of the above in a single `FJKAtmosphere` struct
+`GetAtmosphere()` returns all of the above in a single `FGeoAtmosphere` struct
 (BlueprintPure): ideal for a weather-station HUD with a single node.
 
 The wind rose points TOWARD where the wind blows, in the plugin's world frame
@@ -104,7 +104,7 @@ category **Weather|Atmosphere**.
 
 ## Persistence (state v2)
 
-`FJKWeatherState` now saves pressure (value and target), humidity, wetness,
+`FGeoWeatherState` now saves pressure (value and target), humidity, wetness,
 snow and daily rain, with `Version = 2`. v1 saves load without touching anything:
 `SetWeatherState()` detects the old version and re-seeds the atmosphere with values
 consistent with the saved season. Derived values (dew, feels-like, UV, tendency)

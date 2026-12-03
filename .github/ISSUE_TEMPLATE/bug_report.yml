@@ -10,15 +10,15 @@ body:
 
         **Before you write:** the fastest fix usually comes from the log. In the
         console, run `Weather.Sensors` — it dumps the whole atmospheric state in
-        one block — and paste that together with the `LogJKWeather` lines from
+        one block — and paste that together with the `LogGeoWeather` lines from
         `Saved/Logs/<Project>.log`. With those, most reports are diagnosable
         without a back-and-forth.
 
   - type: input
     id: version
     attributes:
-      label: JKWeather version
-      description: From `JKWeather.uplugin` (`VersionName`) or the CHANGELOG heading.
+      label: Geo Weather version
+      description: From `GeoWeather.uplugin` (`VersionName`) or the CHANGELOG heading.
       placeholder: "1.0.0"
     validations:
       required: true
@@ -104,7 +104,7 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Relevant `LogJKWeather` lines
+      label: Relevant `LogGeoWeather` lines
       description: From `Saved/Logs/<Project>.log`. Paste the surrounding lines, not just the error.
       render: text
     validations:

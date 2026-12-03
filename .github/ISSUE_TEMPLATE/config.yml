@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Read the guides first
-    url: https://github.com/jurizuInteractive/jkweather-docs
+    url: https://github.com/jurizuInteractive/geoweather-docs
     about: Seven subsystem guides plus the full changelog. Most questions are answered there.
   - name: Private enquiry (licensing, commercial)
     url: mailto:jurizu.interactive@gmail.com

@@ -16,7 +16,7 @@ py "<plugin>/Scripts/crear_materiales_demo.py"   # MF pack + M_GroundDemo
 py "<plugin>/Scripts/crear_material_nubes.py"    # M_VolumetricClouds
 ```
 
-Everything lands in `/JKWeather/Demo`. The scripts are skip-if-exists: delete an
+Everything lands in `/GeoWeather/Demo`. The scripts are skip-if-exists: delete an
 asset in the Content Browser to regenerate it (your tweaks are never overwritten).
 
 ## 2. What each asset does

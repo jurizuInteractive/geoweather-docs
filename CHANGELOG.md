@@ -1,8 +1,8 @@
-# JKWeather — Changelog
+# Geo Weather — Changelog
 
 ## 1.0.0 (first public release)
 
-The first version of JKWeather distributed through Fab. The README describes
+The first version of Geo Weather distributed through Fab. The README describes
 everything the plugin does; in short:
 
 - **Sky from latitude, longitude and date**: sun with refraction and the
@@ -21,8 +21,8 @@ everything the plugin does; in short:
   server-authoritative multiplayer, save-game persistence (state v11), a
   weather diary, 17 material parameter channels, Blueprint delegates, 46
   console commands and a live tuning panel, plus a demo map.
-- **Three C++ modules**: `JKWeather` (simulation), `JKWeatherRendering`
-  (renderer) and `JKWeatherTests` (editor-only tests). See the README section
+- **Three C++ modules**: `GeoWeather` (simulation), `GeoWeatherRendering`
+  (renderer) and `GeoWeatherTests` (editor-only tests). See the README section
   *Modules* for the `.Build.cs` line C++ projects need.
 
 ## Development history (internal builds, never distributed)
@@ -33,6 +33,11 @@ ever distributed, so nothing here asks anything of you. Where an entry talks
 about upgrading or about behaviour that changed, it refers to an earlier
 internal build. The record stays because it explains why the plugin works the
 way it does.
+
+During development the plugin was called **JKWeather**: its modules, the
+`/JKWeather/` content folder and the `JK` prefix of its C++ types (`AJKWeatherRenderer`,
+`FJKWeatherState`...) became `GeoWeather`, `/GeoWeather/` and `Geo` for the
+first release. The entries below keep the names as they were at the time.
 
 ### After internal build 1.7.0 (2026-11-15 to 2026-12-01)
 

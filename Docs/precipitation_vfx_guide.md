@@ -1,12 +1,12 @@
-# Guide: Niagara precipitation systems (JKWeather)
+# Guide: Niagara precipitation systems (Geo Weather)
 
 The renderer manages two persistent `UNiagaraComponent`s attached to the camera
 (rain and snow). It activates them, moves them, turns them off under cover and
 pushes their parameters every tick. The Niagara systems are yours: any system that
 respects the contract below works. Store them in the plugin Content:
 
-    Plugins/JKWeather/Content/VFX/NS_Rain.uasset
-    Plugins/JKWeather/Content/VFX/NS_Snow.uasset
+    Plugins/GeoWeather/Content/VFX/NS_Rain.uasset
+    Plugins/GeoWeather/Content/VFX/NS_Snow.uasset
 
 (or assign them by hand on the actor: `Weather|Precipitation → RainSystem/SnowSystem`).
 
@@ -126,7 +126,7 @@ renderer now maps them to particles and sound:
 
 **`NS_Hail` is optional.** Duplicate `NS_Rain`, make the particles fewer,
 larger, faster and whitish, keep the same User parameters (`Intensity`,
-`SpawnRate`, `WindVelocity`, `Gust`) and save it as `/JKWeather/VFX/NS_Hail`.
+`SpawnRate`, `WindVelocity`, `Gust`) and save it as `/GeoWeather/VFX/NS_Hail`.
 The renderer picks it up automatically (or assign `HailSystem` in Details).
 Without it there is no warning: hail falls back to the rain system at full
 blast, and the hail *sound* still plays, so the weather reads correctly anyway.
@@ -164,7 +164,7 @@ node.
 
 ### Steps 1-9 — the particle system (by hand, in the Niagara editor)
 
-1. Content Browser (`Plugins/JKWeather Content/VFX`) → right click → **FX →
+1. Content Browser (`Plugins/GeoWeather Content/VFX`) → right click → **FX →
    Niagara System** → template **Fountain** → name it `NS_Dust`.
 2. **Parameters panel** (`Window > Parameters` if hidden) → category **User**
    → `+` → create the same 4 User Parameters as the table above: `Intensity`
@@ -199,7 +199,7 @@ node.
 8. **Sprite Renderer** (Render group): Material = `M_DustMote`; Alignment =
    `Unaligned`; Facing Mode = `Face Camera Plane` (not "Automatic") — same
    convention as `NS_Snow`/`NS_Hail`/`NS_Thermal`.
-9. Save at `/JKWeather/VFX/NS_Dust`. The renderer picks it up automatically
+9. Save at `/GeoWeather/VFX/NS_Dust`. The renderer picks it up automatically
    (or assign **Dust System** under `Weather|SkyFX`); without it, dust haze
    stays a sky/fog-only effect with no ground-level particle, no warning.
 

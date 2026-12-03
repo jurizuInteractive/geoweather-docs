@@ -6,7 +6,7 @@ fog, and yearly precipitation scaling. Everything is driven by the same
 astronomically-correct clock and the weather data the subsystem already
 computes — no extra bookkeeping on your side.
 
-All of it lives on `AJKWeatherRenderer` under the **Weather|SkyFX** category,
+All of it lives on `AGeoWeatherRenderer` under the **Weather|SkyFX** category,
 and reads from `UWeatherSubsystem`. Features degrade gracefully: if an optical
 material is missing, that effect simply stays off (no crash, no error spam).
 
@@ -16,7 +16,7 @@ material is missing, that effect simply stays off (no crash, no error spam).
 
 The rainbow, halo and shooting star are drawn on camera-facing billboards that
 the renderer spawns automatically. They need three unlit, additive materials in
-`/JKWeather/SkyFX`. Generate them once from the editor:
+`/GeoWeather/SkyFX`. Generate them once from the editor:
 
 ```
 Output Log > (dropdown) Cmd: Python
@@ -98,7 +98,7 @@ extinction ramp as the Fog event (`VolumetricExtinctionAtFullFog`, see the fog
 guide's god-ray note below), so a dense dust storm shows visible sunbeams
 too, not just a flat tint. Trigger it like any other event: `Weather.Event 5`.
 
-An optional Niagara system (**Dust System**, empty = `/JKWeather/VFX/NS_Dust`)
+An optional Niagara system (**Dust System**, empty = `/GeoWeather/VFX/NS_Dust`)
 adds airborne dust particles near eye level (`DustEmitterHeightAboveCamera`, much lower
 than the precipitation emitter — dust hangs in suspension, it doesn't fall),
 driven by `GetDustHaze01()` and the local wind. Same degrade-gracefully rule
@@ -251,7 +251,7 @@ It reaches the world through three optional channels, each of which degrades to
 1. **MPC channel `ThermalActivity`** (0-1), written every frame. Any material can
    read it - heat shimmer on your own shaders, extra foliage jitter, dust on hot
    ground. Run `Scripts/crear_material_termicas.py` once to add the channel.
-2. **Rising-particle Niagara** (`NS_Thermal`, optional) at `/JKWeather/VFX/NS_Thermal`.
+2. **Rising-particle Niagara** (`NS_Thermal`, optional) at `/GeoWeather/VFX/NS_Thermal`.
    The renderer spawns it as an updraft following the camera, scaling spawn rate
    by the index and passing `Intensity`, `SpawnRate`, `TopZ` and `WindVelocity`.
    Author it by hand (like the precipitation systems); the C++ side is ready.

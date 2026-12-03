@@ -21,7 +21,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: JKWeather version
+      label: Geo Weather version
       placeholder: "1.0.0"
     validations:
       required: true

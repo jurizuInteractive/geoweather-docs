@@ -1,14 +1,14 @@
 # Multiplayer guide (v7)
 
-JKWeather is server-authoritative and needs **zero setup**: place the same
+Geo Weather is server-authoritative and needs **zero setup**: place the same
 renderer, run the same code. In standalone nothing changes. In a networked
 game (listen or dedicated server) the plugin does the rest by itself.
 
 ## How it works
 
 **The server simulates; clients render.** On `OnWorldBeginPlay`, the server's
-weather subsystem spawns an `AJKWeatherReplicator` (transient, hidden). Every
-simulation tick the subsystem pushes its full `FJKWeatherState` into it; the
+weather subsystem spawns an `AGeoWeatherReplicator` (transient, hidden). Every
+simulation tick the subsystem pushes its full `FGeoWeatherState` into it; the
 engine delta-replicates it at ~2 Hz. The full struct is about 2 KB: 58 fields,
 four of them the arrays of the two learned distributions (cloud and
 precipitation, 408 floats in all). It travels whole only in the first snapshot; after that the engine
@@ -30,7 +30,7 @@ hour and the wind bearing blend **circularly**, so crossing midnight or north
 never swings the long way around.
 
 **Lightning is an event, not state.** Each strike travels as an *unreliable*
-`NetMulticast` of `FJKLightningStrike`: every machine that receives it gets the
+`NetMulticast` of `FGeoLightningStrike`: every machine that receives it gets the
 same bearing, distance and power, and schedules the same distance-delayed
 thunder. Unreliable is deliberate: a flash is cosmetic, and a burst of reliable
 multicasts in a storm could fill the reliable buffer and stall or drop a
@@ -60,7 +60,7 @@ tuning knobs (`SetPrecipitationYearScale`, `SetMaritimeFactor01`,
 hammers, `SetWeatherState` and `ResetWeather`. An earlier version of this guide
 said those knobs were "harmless by construction" because the next snapshot would
 correct them. **That was wrong and it has been fixed.** `PrecipitationIntensity`
-and `PrecipitationType` do not travel in `FJKWeatherState`, so no snapshot ever
+and `PrecipitationType` do not travel in `FGeoWeatherState`, so no snapshot ever
 corrected them: a client typing `Weather.Drought 0` cleared its own rain for the
 rest of the session - no particles, no rain audio, no wet ground, clean lines of
 sight - while everyone else stayed in the downpour. Do not rely on convergence

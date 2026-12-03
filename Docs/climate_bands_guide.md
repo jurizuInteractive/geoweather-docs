@@ -13,7 +13,7 @@ preset: `Weather.Profile off` or `SetClimateProfile(null)`.
 
 ## 1. What a band is and what it configures
 
-A band (`FJKClimateBand`) holds the **input numbers** of a climate belt. The
+A band (`FGeoClimateBand`) holds the **input numbers** of a climate belt. The
 key idea: **you only configure what the simulation needs as input**; everything
 else *emerges* from the physical couplings and **is left untouched**.
 
@@ -72,7 +72,7 @@ any latitude returns those numbers.
 **Via .ini** (startup), in `DefaultGame.ini`:
 
 ```ini
-[/Script/JKWeather.WeatherSubsystem]
+[/Script/GeoWeather.WeatherSubsystem]
 DefaultClimateProfile=/Game/Climate/DA_Climate_Earth.DA_Climate_Earth
 LatitudeDegrees=39.0
 ```
@@ -112,7 +112,7 @@ rain in July–September. You can fix that with one ini key; no profile asset
 is needed:
 
 ```ini
-[/Script/JKWeather.WeatherSubsystem]
+[/Script/GeoWeather.WeatherSubsystem]
 SeasonalRainShift=1.0   ; -1..1: +1 = summer rain (monsoon), -1 = winter rain, 0 = band as-is
 ```
 
@@ -140,7 +140,7 @@ are interpolated between bands like every other band field. `+1` targets
 - **Measured at 28.6° N with `+1`:** 156 → 150 mm a year, and the rain moves
   from 61 % in winter to 68 % in summer.
 
-The test `JKWeather.Climate.SeasonalRainShift` checks this case.
+The test `GeoWeather.Climate.SeasonalRainShift` checks this case.
 
 - **Author profiles:** fill the two tables in your own bands, or leave them
   empty so the key has no effect on them. `Weather.CalibrateRainShift [years]

@@ -2,7 +2,7 @@
 
 The storm generates **electrical strikes** with the same two-layer split as the
 rest of the plugin: `UWeatherSubsystem` produces the **data** for each strike and
-`AJKWeatherRenderer` turns it into **light and sound**. None of this is saved:
+`AGeoWeatherRenderer` turns it into **light and sound**. None of this is saved:
 the scheduler re-arms itself on load.
 
 ## How a strike is generated
@@ -31,7 +31,7 @@ maturity:
 Cloud-to-ground strikes also fall somewhat closer and hit harder (power 0.55-1.0
 versus 0.35-0.95 for the flashes).
 
-## The data: FJKLightningStrike
+## The data: FGeoLightningStrike
 
 Each strike is broadcast through the `OnLightningStrike` delegate with:
 
@@ -73,9 +73,9 @@ The plugin ships three decent procedural placeholders in
 
 | WAV | Expected asset | Use |
 |---|---|---|
-| `trueno_cercano.wav` | `/JKWeather/Audio/S_ThunderNear` | Dry crack with body (7.5 s) |
-| `trueno_lejano.wav` | `/JKWeather/Audio/S_ThunderFar` | Deep rolling rumble (11 s) |
-| `viento_aullido_loop.wav` | `/JKWeather/Audio/S_WindHowl` | Seamless looping howl (10 s) |
+| `trueno_cercano.wav` | `/GeoWeather/Audio/S_ThunderNear` | Dry crack with body (7.5 s) |
+| `trueno_lejano.wav` | `/GeoWeather/Audio/S_ThunderFar` | Deep rolling rumble (11 s) |
+| `viento_aullido_loop.wav` | `/GeoWeather/Audio/S_WindHowl` | Seamless looping howl (10 s) |
 
 **Import them once** by running `Scripts/importar_audio_clima.py` inside the editor
 (same as the other scripts: Output Log in Python mode). The script is idempotent
@@ -88,7 +88,7 @@ To **replace** them you have two paths:
    nothing. Any SoundWave or SoundCue works (a Cue with several random thunders is
    great).
 2. Or replace the WAVs in `Resources/SourceArt/Audio`, delete the assets in
-   `/JKWeather/Audio` and run the script again.
+   `/GeoWeather/Audio` and run the script again.
 
 ## Settings (Details and panel)
 

@@ -1,8 +1,8 @@
-# JKWeather — FAQ
+# Geo Weather — FAQ
 
 Answers to the questions that come up most often, and to the traps that are easy
 to fall into. If your question is not here, open an
-[issue](https://github.com/jurizuInteractive/jkweather-docs/issues) — the answer
+[issue](https://github.com/jurizuInteractive/geoweather-docs/issues) — the answer
 gets added to this page.
 
 ---
@@ -10,7 +10,7 @@ gets added to this page.
 ### The clock runs far faster (or slower) than I set
 
 `DayLengthRealMinutes` in `DefaultGame.ini`, section
-`[/Script/JKWeather.WeatherSubsystem]`. Note it is **real minutes per in-game
+`[/Script/GeoWeather.WeatherSubsystem]`. Note it is **real minutes per in-game
 day**, not the reverse: `240` means a full day takes four real hours.
 
 Almost everything else scales off that clock — weather event duration, lightning

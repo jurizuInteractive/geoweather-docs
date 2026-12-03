@@ -1,4 +1,4 @@
-# JKWeather
+# Geo Weather
 
 Astronomically driven day/night and weather system for Unreal Engine 5.8.
 One world subsystem simulates the atmosphere; one actor renders it. Everything
@@ -71,16 +71,16 @@ Niagara plugin (engine built-in).**
 
 ## Installation
 
-1. Copy `JKWeather` into your project's `Plugins/` folder.
+1. Copy `GeoWeather` into your project's `Plugins/` folder.
 2. Open the project (accept the compile prompt — C++ source ships with the
    plugin) or build from your IDE.
-3. Enable **JKWeather** in Edit -> Plugins if it is not already enabled.
+3. Enable **Geo Weather** in Edit -> Plugins if it is not already enabled.
 
 ### Supported engine versions
 
 | Engine | Status |
 |---|---|
-| **UE 5.8** | Supported. This is the version the plugin is built and tested against; `JKWeather.uplugin` declares `EngineVersion 5.8.0`. |
+| **UE 5.8** | Supported. This is the version the plugin is built and tested against; `GeoWeather.uplugin` declares `EngineVersion 5.8.0`. |
 | UE 5.4 - 5.7 | Not tested. The plugin ships full C++ source and uses no 5.8-only API that we know of, so it will most likely compile after Unreal rewrites the `.uplugin` version on open — but you are on your own, and the automation suite has never been run there. |
 | UE 5.3 and older | Not supported. `BuildSettingsVersion.Latest` and `EngineIncludeOrderVersion.Latest` in the target rules assume a modern include order. |
 | UE 4.x | Not supported. |
@@ -118,8 +118,8 @@ it directly afterward.
 
 ## Demo map
 
-Open **Plugins → JKWeather Content → Demo → Map_JKWeatherDemo**: a small
-dehesa with holm oaks and granite, lit only by the JKWeatherRenderer. Select
+Open **Plugins → Geo Weather Content → Demo → Map_GeoWeatherDemo**: a small
+dehesa with holm oaks and granite, lit only by the GeoWeatherRenderer. Select
 the renderer and change *Weather | Editor Preview* to see each sky without
 pressing Play, or press Play to run the full simulation. The ground uses
 `M_GroundDemo`, so it gets wet, frosted and snowy with the weather. The oak
@@ -140,7 +140,7 @@ The first load of the demo map then builds the tree assemblies once (about
 
 ## Quick start A — self-contained sky (recommended)
 
-1. Drop a **JKWeatherRenderer** actor into your level.
+1. Drop a **GeoWeatherRenderer** actor into your level.
 2. That's it. With **Create Own Sky** left on (the default) the actor owns
    and drives its own complete rig: sun and moon directional lights, sky
    light, sky atmosphere, volumetric clouds, height fog, wind source, star
@@ -198,7 +198,7 @@ full physical range, add `r.EyeAdaptation.CachedLightingPreExposure=8` under
 ## Editor preview
 
 The sky works in the level viewport without pressing Play. Select the
-`JKWeatherRenderer` and use **Weather | Editor Preview**: *Preview Hour*,
+`GeoWeatherRenderer` and use **Weather | Editor Preview**: *Preview Hour*,
 *Preview Day Of Year* and *Preview Weather*. *Time Of Day Override* wins over
 *Preview Hour*, so scrubbing it in Sequencer moves the viewport sky.
 
@@ -214,7 +214,7 @@ The sky works in the level viewport without pressing Play. Select the
 ## Configuration
 
 Simulation defaults are read from **your project's** `Config/DefaultGame.ini`,
-section `[/Script/JKWeather.WeatherSubsystem]` — starting date, latitude,
+section `[/Script/GeoWeather.WeatherSubsystem]` — starting date, latitude,
 civil-time offset and DST, persistence, day length (`DayLengthRealMinutes`:
 real minutes per in-game day at speed 1; default 5, clamped 0.5-1440 —
 `Weather.Speed` multiplies on top), the fine physics (lapse rate, `SeaLevelZ`,
@@ -236,7 +236,7 @@ The on-screen debug HUD (**Show Debug HUD**, non-Shipping builds only) ships
 Weather|Debug when calibrating.
 
 **That section does not exist until you add it.** Copy the block from
-`Config/JKWeather_DefaultGame.ini` (inside the plugin) into your project's
+`Config/GeoWeather_DefaultGame.ini` (inside the plugin) into your project's
 `Config/DefaultGame.ini`. Its values reproduce the C++ defaults exactly, so
 pasting it changes no behaviour — it just makes the simulation editable without
 recompiling. Until you do, the plugin runs on the C++ defaults and says so once
@@ -268,7 +268,7 @@ Climate bands: the 7 built-in Earth bands (equatorial to polar) are active
 auto-instantiates the factory Earth profile at startup, so latitude drives the
 climate from the first Play, and the factory profile inherits the civil time
 derived from your coordinates instead of overriding it. To customise, create a
-`JKClimateProfile` Data Asset (it comes pre-filled with the Earth bands) and
+`GeoClimateProfile` Data Asset (it comes pre-filled with the Earth bands) and
 point `DefaultClimateProfile` at it in the ini — an authored profile's
 civil-time settings then override the ini's. The classic single-band Iberia
 climate of the original game remains as a legacy preset (`Weather.Profile
@@ -311,12 +311,12 @@ The plugin has three C++ modules. Blueprint-only projects need nothing.
 
 | Module | Type | Contains |
 |---|---|---|
-| `JKWeather` | Runtime | The simulation: `UWeatherSubsystem`, weather types, `UJKClimateProfile`, history and save game, replication, climate bench. Depends only on Core, CoreUObject and Engine. |
-| `JKWeatherRendering` | Runtime | What you see: `AJKWeatherRenderer` (sun, moon, sky, clouds, fog, precipitation VFX, audio, editor preview) and the live tuning panel. Depends on `JKWeather` and Niagara. |
-| `JKWeatherTests` | Editor | The automation tests. Not built into packaged games. |
+| `GeoWeather` | Runtime | The simulation: `UWeatherSubsystem`, weather types, `UGeoClimateProfile`, history and save game, replication, climate bench. Depends only on Core, CoreUObject and Engine. |
+| `GeoWeatherRendering` | Runtime | What you see: `AGeoWeatherRenderer` (sun, moon, sky, clouds, fog, precipitation VFX, audio, editor preview) and the live tuning panel. Depends on `GeoWeather` and Niagara. |
+| `GeoWeatherTests` | Editor | The automation tests. Not built into packaged games. |
 
-In your `.Build.cs`, add `"JKWeather"` to use the subsystem and
-`"JKWeatherRendering"` as well if your code includes `WeatherRenderer.h`.
+In your `.Build.cs`, add `"GeoWeather"` to use the subsystem and
+`"GeoWeatherRendering"` as well if your code includes `WeatherRenderer.h`.
 
 `UWeatherSubsystem` (world subsystem, `GetWorld()->GetSubsystem<UWeatherSubsystem>()`):
 time and calendar getters; atmosphere getters (temperature, feels-like,
@@ -325,12 +325,12 @@ geometry (`GetSolarAltitudeDegrees(bApparent)`, azimuth, declination, sunrise
 and sunset, day phase); precipitation (type, intensity, rate mm/h);
 altitude-aware queries (`GetTemperatureAt`, `GetSnowDepthAtZ`,
 `GetSnowDepthAtLocation`, `GetSnowLineZ`, `GetThermalTopZ`); events, band and
-history; full state save/load (`FJKWeatherState`, v11); network authority
+history; full state save/load (`FGeoWeatherState`, v11); network authority
 (`HasWeatherAuthority`).
 
 ### Curved worlds (planets)
 
-JKWeather assumes a flat world by default. For a spherical world, your game
+Geo Weather assumes a flat world by default. For a spherical world, your game
 tells the subsystem where the observer stands; nothing else changes:
 
 - `SetLocalFrame(FQuat)`: local East/North/Up frame to world at the
@@ -421,7 +421,7 @@ settings will differ; profile your own scene with `stat gpu`.
   roof: a large glass skylight shelters you from the rain, and so does dense
   foliage. Give those meshes their own channel if you need to tell them apart.
   Budget: `NumRays` traces (max 16) per call, uncached — the renderer's own
-  use is ~33 traces/s; watch `stat JKWeather` if you call
+  use is ~33 traces/s; watch `stat GeoWeather` if you call
   `GetSkyOcclusionAt` yourself per actor per frame.
 - Month names use deliberate medieval Castilian spelling (Janero, Deziembre).
 
@@ -479,7 +479,7 @@ Distributed exclusively through Fab; use is governed by the Fab EULA. See
 
 ## Support
 
-**Bugs and questions:** https://github.com/jurizuInteractive/jkweather-docs/issues
+**Bugs and questions:** https://github.com/jurizuInteractive/geoweather-docs/issues
 **Private enquiries (licensing, commercial):** jurizu.interactive@gmail.com
 
 Issues are the preferred channel, and not out of formality: the answer stays
@@ -490,7 +490,7 @@ commands do not exist in Shipping builds and several derived values are
 recomputed locally on a non-authoritative client.
 
 Please include the relevant lines from `Saved/Logs/<Project>.log` — the plugin
-logs under the `LogJKWeather` category — and the output of `Weather.Sensors`,
+logs under the `LogGeoWeather` category — and the output of `Weather.Sensors`,
 which dumps the whole atmospheric state in one block. With those, most reports
 are diagnosable without a round trip.
 
@@ -502,8 +502,6 @@ Before writing, two things answer most questions on their own:
 - **`Docs/`** for the seven subsystem guides (atmosphere, climate bands,
   electrical storms, precipitation VFX, sky FX, demo materials, multiplayer).
   The physics itself is documented as comments next to the code it describes.
-  `Docs/renamed_properties.md` lists the Spanish C++ names used during
-  development, which the plugin still redirects.
 
 If you hit something the docs do not cover, say so in the report — a gap in the
 documentation is a bug too.
