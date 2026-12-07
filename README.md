@@ -9,6 +9,11 @@ date drive the sun, the moon and the seasons.
 **Version 1.0.0 — UE 5.8 — code plugin (C++ source included) — requires the
 Niagara plugin (engine built-in).**
 
+> **Availability:** not on Fab yet. The free edition, Geo Weather Lite,
+> comes first; the full edition follows. Watch this repository or open an
+> [issue](https://github.com/jurizuInteractive/geoweather-docs/issues) to be
+> notified. (Geo Weather was called JKWeather during development.)
+
 ## What's included
 
 - Solar model shared by clock and disc: spherical declination, apparent-horizon
