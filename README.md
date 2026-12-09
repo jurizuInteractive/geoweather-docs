@@ -14,6 +14,30 @@ Niagara plugin (engine built-in).**
 > [issue](https://github.com/jurizuInteractive/geoweather-docs/issues) to be
 > notified. (Geo Weather was called JKWeather during development.)
 
+## Geo Weather Lite (free edition)
+
+**Using Geo Weather Lite? Its own documentation is
+[Lite/README.md](Lite/README.md).** This page describes the full, paid
+edition; many features below are not in the Lite.
+
+The Lite is a complete, free product built from the same code, not a
+time-limited trial. It includes the astronomical sun, moon and starfield,
+volumetric clouds and height fog, the coupled atmosphere (pressure, humidity,
+dew point, wind with gusts), drizzle, rain, snow and blizzards, a fog event,
+wet, frosted and snowy ground, one temperate climate with real seasons,
+editor preview, Sequencer time of day and the demo map. It is single player.
+
+Only the full edition has thunderstorms, hail, sleet and freezing rain, dust
+haze, heat and cold waves, optical sky effects (22° halo, rainbow, aurora,
+shooting stars, heat shimmer), eclipses, seven climate bands and custom
+climate profiles, ENSO/PDO and NAO oscillators, seeded weather, save games
+and the weather diary, a custom calendar, multiplayer and curved worlds.
+Levels and Blueprints made with the Lite carry over when you upgrade: see
+[Upgrading to Geo Weather](Lite/README.md#upgrading-to-geo-weather).
+
+Bugs and questions about either edition go to the same
+[issue tracker](https://github.com/jurizuInteractive/geoweather-docs/issues).
+
 ## What's included
 
 - Solar model shared by clock and disc: spherical declination, apparent-horizon
